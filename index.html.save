@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>thanks for coming🧔🏻‍♂️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.container{
+z-index:2;
+max-width:800px;
+padding:20px;
+}
+
+h1{
+font-size:3rem;
+animation: glow 2s infinite alternate;
+}
+
+p{
+margin-top:15px;
+font-size:1.2rem;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px white;
+}
+to{
+text-shadow:0 0 25px pink;
+}
+}
+
+.slideshow{
+width:300px;
+height:300px;
+margin:25px auto;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 25px rgba(255,255,255,0.6);
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff4081;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#pesan{
+margin-top:20px;
+font-size:1.4rem;
+display:none;
+}
+
+/* Hati jatuh */
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:25px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>❤️ jangan lupa bintang 5 ❤️</h1>
+
+<p>
+Terima kasih sudah mau jadi di gantengkan
+</p>
+
+<div class="slideshow">
+<img id="slide" src="foto1.jpg">
+</div>
+
+<button onclick="showLove()">kontol ❤️</button>
+
+<div id="pesan">
+💖 ngentod 💖
+</div>
+</div>
+
+<!-- Musik -->
+<audio autoplay loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Tombol
+function showLove(){
+document.getElementById("pesan").style.display="block";
+alert("mengentodkan ❤️");
+}
+
+// Slideshow
+const images = [
+"foto1.jpg",
+"foto2.jpg",
+"foto3.jpg",
+"foto4.jpg"
+];
+
+let index = 0;
+
+setInterval(()=>{
+index++;
+if(index >= images.length){
+index = 0;
+}
+document.getElementById("slide").src = images[index];
+},3000);
+
+// Hati berjatuhan
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
+
